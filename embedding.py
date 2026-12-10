@@ -1,10 +1,10 @@
-from langchain_ollama import OllamaEmbeddings
-from langchain_core.vectorstores import InMemoryVectorStore
-from load import load_pdf
-from split import split_text
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_chroma import Chroma
+from dotenv import load_dotenv
+import os
 
 def build_vector_store(chunks):
-  embeddings = OllamaEmbeddings(model="nomic-embed-text")
+  embeddings = GoogleGenerativeAIEmbeddings(model="nomic-embed-text")
   vector_store = InMemoryVectorStore.from_texts(
     texts = [chunk.page_content for chunk in chunks],
     embedding=embeddings,

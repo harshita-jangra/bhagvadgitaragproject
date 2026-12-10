@@ -1,10 +1,10 @@
-from langchain_ollama import ChatOllama
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from load import load_pdf
 from split import split_text
 from embedding import build_vector_store
 from retrieve import retrieve
 
-llm = ChatOllama(model="qwen2.5:1.5b")
+llm = GoogleGenerativeAIEmbeddings(model="qwen2.5:1.5b")
 
 def ask(question, context):
   prompt = ("You are a calm, practical guide answering life questions using only the provided       Bhagavad Gita passages.\n"
